@@ -1,0 +1,30 @@
+{
+  "group": "IKA GROUP",
+  "appVersion": "2026.12.001",
+  "updatedAt": "10 Des 2026",
+  "urls": {
+    "IKA": "",
+    "ICM": "",
+    "MBG": "",
+    "NII": "",
+    "MFG": "",
+    "IKAR": "",
+    "KPI": ""
+  },
+  "users": [
+    {
+      "username": "ANDRI",
+      "password": "ANDRI01",
+      "role": "admin",
+      "access": [
+        "IKA",
+        "ICM",
+        "MBG",
+        "NII",
+        "MFG",
+        "IKAR",
+        "KPI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IKA Dashboard" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230b1120'/%3E%3Crect x='34' y='34' width='124' height='124' rx='24' fill='%23172554' stroke='%2338bdf8' stroke-width='5'/%3E%3Crect x='52' y='98' width='18' height='42' rx='5' fill='%2338bdf8'/%3E%3Crect x='87' y='74' width='18' height='66' rx='5' fill='%2334d399'/%3E%3Crect x='122' y='54' width='18' height='86' rx='5' fill='%23fbbf24'/%3E%3Cpath d='M52 84L96 58L136 44' stroke='%23bae6fd' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='136' cy='44' r='7' fill='%2334d399'/%3E%3C/svg%3E" />
+  <title>IKA GROUP — Dashboard Portal</title>
+  <style>
+    :root {
+      --bg-app: #f4f7fb;
+      --surface: #ffffff;
+      --navy-950: #0b1120;
+      --navy-900: #0f172a;
+      --blue-600: #2563eb;
+      --teal-600: #0d9488;
+      --indigo-600: #4f46e5;
+      --emerald-600: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-bg: #fffbeb;
+      --danger: #ef4444;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #dbeafe 0%, #cbd5e1 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(32px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 170px; height: 170px; background: #38bdf8; top: -40px; right: -30px; }
+    .orb-2 { width: 140px; height: 140px; background: #818cf8; bottom: -35px; left: -25px; animation-delay: -3.5s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-14px, 12px) scale(1.12); }
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      position: relative;
+      display: inline-block;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #34d399;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Dashboard Chart Animations */
+    .dash-bar-1, .dash-bar-2, .dash-bar-3, .dash-bar-4, .dash-bar-5, .dash-bar-6 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .dash-bar-1 { animation: barPulse 2.6s ease-in-out infinite 0.0s; }
+    .dash-bar-2 { animation: barPulse 2.6s ease-in-out infinite 0.3s; }
+    .dash-bar-3 { animation: barPulse 2.6s ease-in-out infinite 0.6s; }
+    .dash-bar-4 { animation: barPulse 2.6s ease-in-out infinite 0.9s; }
+    .dash-bar-5 { animation: barPulse 2.6s ease-in-out infinite 1.2s; }
+    .dash-bar-6 { animation: barPulse 2.6s ease-in-out infinite 1.5s; }
+
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.68); }
+    }
+
+    .dash-trend-line {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 0;
+      animation: trendFlow 3.4s ease-in-out infinite;
+    }
+    @keyframes trendFlow {
+      0% { stroke-dashoffset: 160; opacity: 0.5; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -160; opacity: 0.5; }
+    }
+
+    .dash-donut-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: donutRotate 5s linear infinite;
+    }
+    @keyframes donutRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .svg-check-badge { animation: badgePop 2.4s ease-in-out infinite; transform-origin: 134px 24px; }
+    @keyframes badgePop {
+      0%, 35%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .svg-signal-wave { animation: waveFade 2s ease-out infinite; transform-origin: 134px 24px; }
+    @keyframes waveFade {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .update-banner {
+      display: none;
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 11px 14px;
+      z-index: 10005;
+      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.38);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: slideDownBanner 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .update-banner.show { display: flex; }
+
+    @keyframes slideDownBanner {
+      from { opacity: 0; transform: translate(-50%, -24px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .update-banner-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .update-icon-pulse {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18); color: #38bdf8;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .update-banner-text strong { display: block; font-size: 0.78rem; font-weight: 800; color: #f0f9ff; }
+    .update-banner-text span { display: block; font-size: 0.68rem; color: #bae6fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-update-now {
+      background: #10b981; color: #fff; border: none; border-radius: 10px;
+      padding: 7px 11px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .btn-update-now:active { transform: scale(0.95); }
+
+    .version-corner-note {
+      position: fixed;
+      right: calc(50% - 228px);
+      bottom: calc(7px + env(safe-area-inset-bottom));
+      z-index: 9600;
+      font-size: 0.54rem;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: rgba(100, 116, 139, 0.78);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.25;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    @media (max-width: 480px) {
+      .version-corner-note {
+        right: 10px;
+      }
+    }
+    .version-corner-note:hover { color: var(--navy-900); background: #ffffff; }
+
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9700;
+      background: radial-gradient(circle at top, #dbeafe 0%, #cbd5e1 100%);
+      display: flex;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    #login-screen.hidden { display: none; }
+
+    .login-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+    }
+
+    .login-hero {
+      position: relative;
+      background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: calc(22px + env(safe-area-inset-top)) 22px 58px;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .login-status-pill {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 14px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.7px;
+      color: #e0f2fe; margin-bottom: 16px;
+    }
+
+    .login-scene-box {
+      position: relative; z-index: 2;
+      width: 176px; height: 146px; margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px; backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 14px 28px rgba(11, 17, 32, 0.4);
+    }
+
+    .login-hero-titles { position: relative; z-index: 2; }
+    .login-hero-titles .brand-eyebrow { margin-bottom: 6px; }
+    .login-hero-titles h1 {
+      font-size: 1.68rem; font-weight: 900; letter-spacing: -0.4px; line-height: 1.15;
+      background: linear-gradient(to right, #ffffff, #bae6fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px;
+    }
+    .login-hero-titles p { font-size: 0.8rem; color: #cbd5e1; }
+
+    .login-form-wrap {
+      padding: 0 18px 36px; margin-top: -36px;
+      position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column;
+    }
+
+    .login-card {
+      background: var(--surface); border-radius: 26px; padding: 24px 22px 22px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+      animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .login-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;
+    }
+    .login-card-header span { font-size: 0.84rem; font-weight: 800; color: var(--navy-900); }
+
+    .secure-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.68rem; font-weight: 700; color: var(--emerald-600);
+      background: var(--emerald-bg); padding: 3px 9px; border-radius: 999px;
+    }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block; font-size: 0.74rem; font-weight: 700;
+      color: var(--text-main); margin-bottom: 6px; padding-left: 2px;
+    }
+
+    .input-with-icon { position: relative; display: flex; align-items: center; }
+    .input-icon-left {
+      position: absolute; left: 14px; color: #94a3b8;
+      display: flex; align-items: center; pointer-events: none; transition: color 0.2s;
+    }
+
+    .form-control {
+      width: 100%; padding: 13px 42px 13px 42px;
+      border: 1.5px solid var(--border); border-radius: 14px;
+      font-size: 0.9rem; font-weight: 600; color: var(--text-main);
+      background: #f8fafc; outline: none; transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: var(--blue-600); background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+    .input-with-icon:focus-within .input-icon-left { color: var(--blue-600); }
+
+    .btn-eye-toggle {
+      position: absolute; right: 12px; background: none; border: none;
+      color: #94a3b8; cursor: pointer; padding: 4px;
+      display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    }
+    .btn-eye-toggle:hover { color: var(--navy-900); background: #f1f5f9; }
+
+    .btn-login-submit {
+      width: 100%; padding: 14px; border: none; border-radius: 15px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff; font-size: 0.94rem; font-weight: 800; letter-spacing: 0.4px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32); margin-top: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-login-submit:hover { box-shadow: 0 12px 26px rgba(37, 99, 235, 0.4); }
+    .btn-login-submit:active { transform: scale(0.98); }
+
+    .login-hint {
+      margin-top: 16px; display: flex; align-items: center; gap: 9px;
+      font-size: 0.72rem; color: var(--text-muted); background: #f8fafc;
+      border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px; line-height: 1.4;
+    }
+
+    .login-footer-copy { text-align: center; margin-top: auto; padding-top: 18px; font-size: 0.72rem; color: #94a3b8; }
+
+    .hero-header {
+      position: relative;
+      background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: calc(16px + env(safe-area-inset-top)) 20px 28px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .top-bar {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 12px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; color: #e0f2fe;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn-header-pill {
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s ease;
+    }
+    .btn-header-pill:active { transform: scale(0.94); }
+    .btn-header-pill.admin-active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; }
+    .btn-logout { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
+
+    .hero-showcase { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-text { flex: 1; min-width: 0; }
+
+    .brand-eyebrow {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 9px; border-radius: 6px; margin-bottom: 7px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.46rem; font-weight: 800; letter-spacing: -0.4px; line-height: 1.15; margin-bottom: 6px;
+      background: linear-gradient(to right, #ffffff, #bae6fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-text p { font-size: 0.77rem; color: #cbd5e1; line-height: 1.45; }
+
+    .warehouse-scene-wrap {
+      position: relative; width: 162px; height: 146px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px; backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 12px 24px rgba(11,17,32,0.35); overflow: hidden;
+    }
+
+    .app-body { padding: 18px 16px 42px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .install-app-card {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-radius: 18px;
+      padding: 12px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+    }
+    .install-app-card.show { display: flex; }
+    .install-app-text strong { display: block; font-size: 0.8rem; font-weight: 800; color: var(--navy-900); }
+    .install-app-text span { display: block; font-size: 0.7rem; color: #1e40af; }
+    .btn-install-pwa {
+      background: var(--blue-600); color: #fff; border: none; border-radius: 11px;
+      padding: 8px 13px; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .btn-install-pwa:active { transform: scale(0.96); }
+
+    .admin-panel {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d; border-radius: 20px; padding: 15px 16px;
+      flex-direction: column; gap: 12px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12); animation: popIn 0.25s ease;
+    }
+    body.admin-mode .admin-panel { display: flex; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(-6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .admin-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 800; color: #92400e; }
+    .admin-desc { font-size: 0.73rem; color: #b45309; line-height: 1.4; }
+
+    .gh-status-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78); border: 1px solid #fde68a;
+      border-radius: 12px; padding: 8px 11px; font-size: 0.73rem; gap: 8px;
+    }
+
+    .gh-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
+    .gh-badge.ok { color: var(--emerald-600); }
+    .gh-badge.warn { color: #b45309; }
+
+    .user-mgmt-box {
+      background: rgba(255, 255, 255, 0.9); border: 1px solid #fde68a;
+      border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .user-mgmt-title { font-size: 0.78rem; font-weight: 800; color: var(--navy-900); display: flex; justify-content: space-between; align-items: center; }
+    .user-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-input {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+      border-radius: 9px; font-size: 0.76rem; background: #fff; outline: none;
+    }
+    .mini-input:focus { border-color: var(--blue-600); }
+
+    .pt-checkbox-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pt-chk-label {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.71rem; font-weight: 700;
+      background: #f1f5f9; padding: 4px 8px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .pt-chk-label input { accent-color: var(--blue-600); }
+
+    .user-list-mini { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+    .user-row-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-size: 0.74rem;
+    }
+    .user-row-meta { font-size: 0.67rem; color: var(--text-muted); margin-top: 1px; }
+
+    .admin-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 0; }
+    .section-head h2 { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+    .refresh-config-btn {
+      background: none; border: none; font-size: 0.74rem; font-weight: 700;
+      color: var(--blue-600); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    .company-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .pt-card {
+      background: var(--surface); border-radius: 22px; border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .pt-card:nth-child(1) { animation-delay: 0.03s; }
+    .pt-card:nth-child(2) { animation-delay: 0.07s; }
+    .pt-card:nth-child(3) { animation-delay: 0.11s; }
+    .pt-card:nth-child(4) { animation-delay: 0.15s; }
+    .pt-card:nth-child(5) { animation-delay: 0.19s; }
+    .pt-card:nth-child(6) { animation-delay: 0.23s; }
+    .pt-card:nth-child(7) { animation-delay: 0.27s; }
+
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pt-card:not(.disabled):hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.11); border-color: #bfdbfe; }
+    .pt-tap-zone { padding: 15px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; }
+    .pt-tap-zone:active { background: #f8fafc; transform: scale(0.985); }
+    .pt-card.disabled .pt-tap-zone { opacity: 0.76; }
+
+    .pt-art {
+      width: 56px; height: 56px; border-radius: 17px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; flex-shrink: 0; color: #fff; position: relative; overflow: hidden;
+    }
+    .pt-art::after {
+      content: ""; position: absolute; top: -12px; right: -12px;
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.16);
+    }
+
+    .art-IKA { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.26); }
+    .art-ICM { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); box-shadow: 0 8px 18px rgba(13, 148, 136, 0.26); }
+    .art-MBG { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.26); }
+    .art-NII { background: linear-gradient(135deg, #059669 0%, #047857 100%); box-shadow: 0 8px 18px rgba(5, 150, 105, 0.26); }
+    .art-MFG { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); box-shadow: 0 8px 18px rgba(234, 88, 12, 0.26); }
+    .art-IKAR { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 8px 18px rgba(2, 132, 199, 0.26); }
+    .art-KPI { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); box-shadow: 0 8px 18px rgba(124, 58, 237, 0.26); }
+
+    .pt-art-code { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.5px; margin-top: 2px; }
+
+    .pt-details { flex: 1; min-width: 0; }
+    .pt-name { font-size: 0.94rem; font-weight: 800; color: var(--text-main); line-height: 1.25; margin-bottom: 3px; }
+    .pt-meta { font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+
+    .status-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.69rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .tag-ready { background: var(--emerald-bg); color: var(--emerald-600); }
+    .tag-process { background: var(--amber-bg); color: var(--amber-600); }
+
+    .pt-action-arrow {
+      width: 35px; height: 35px; border-radius: 12px; background: #f1f5f9; color: var(--navy-900);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s ease;
+    }
+    .pt-card:not(.disabled):hover .pt-action-arrow { background: var(--blue-600); color: #fff; transform: translateX(2px); }
+
+    .pt-admin-bar {
+      display: none; background: #f8fafc; border-top: 1px dashed #cbd5e1;
+      padding: 12px 14px; flex-direction: column; gap: 8px;
+    }
+    body.admin-mode .pt-admin-bar { display: flex; }
+
+    .url-input-group { display: flex; gap: 6px; width: 100%; }
+    .url-input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.76rem; outline: none; }
+    .url-input:focus { border-color: var(--blue-600); }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 12px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--blue-600); color: #fff; }
+    .btn-emerald { background: var(--emerald-600); color: #fff; }
+    .btn-white { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
+    .btn-danger-xs { background: #fee2e2; color: var(--danger); padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 17, 32, 0.65); backdrop-filter: blur(3px);
+      display: none; align-items: flex-end; justify-content: center; z-index: 10000;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .bottom-sheet {
+      background: #fff; width: 100%; max-width: 480px; border-top-left-radius: 26px; border-top-right-radius: 26px;
+      padding: 18px 22px calc(26px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 35px rgba(0,0,0,0.22);
+      animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetRise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-bar { width: 42px; height: 4px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
+    .bottom-sheet h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .bottom-sheet p { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4; }
+    .sheet-field { margin-bottom: 10px; }
+    .sheet-field label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
+    .sheet-input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px; font-size: 0.82rem; outline: none; }
+    .sheet-input:focus { border-color: var(--blue-600); }
+    .sheet-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; margin-top: 14px; }
+    .sheet-btns .btn { padding: 11px; font-size: 0.84rem; border-radius: 13px; }
+
+    #app-runner {
+      position: fixed; inset: 0; background: #fff; z-index: 9999; display: none; flex-direction: column;
+      animation: runnerSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #app-runner.open { display: flex; }
+    @keyframes runnerSlideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .runner-header {
+      background: var(--navy-950); color: #fff; height: calc(50px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 12px 0; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+    }
+    .runner-back { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .runner-title { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52%; text-align: center; }
+    .runner-actions { display: flex; gap: 6px; }
+    .runner-btn-sm { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 6px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    #app-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+    .toast {
+      position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--navy-950); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      z-index: 10002; opacity: 0; pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .app-footer { text-align: left; padding: 14px 18px; font-size: 0.72rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <div id="update-banner" class="update-banner" role="alert">
+    <div class="update-banner-info">
+      <div class="update-icon-pulse">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <div class="update-banner-text">
+        <strong>Sudah ada versi terbaru!</strong>
+        <span id="update-banner-sub">Versi baru siap dimuat</span>
+      </div>
+    </div>
+    <button type="button" class="btn-update-now" onclick="applyLatestUpdate()">Muat Ulang</button>
+  </div>
+
+  <div class="version-corner-note" id="version-corner-note" onclick="checkAppVersionUpdate(true)" title="Ketuk untuk memeriksa pembaruan versi">Version 2026.12.001</div>
+
+  <div id="login-screen">
+    <div class="login-shell">
+      <div class="login-hero">
+        <div class="hero-grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="login-status-pill">
+          <span class="pulse-dot"></span>
+          <span>EXECUTIVE ANALYTICS &amp; ACCOUNTING</span>
+        </div>
+
+        <div class="login-scene-box" aria-hidden="true">
+          <svg width="156" height="136" viewBox="0 0 160 144" fill="none">
+  <defs>
+    <linearGradient id="loginDashPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="loginBarBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="loginBarGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="loginBarAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="loginAreaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Glass Dashboard Frame -->
+  <rect x="16" y="22" width="128" height="102" rx="16" fill="url(#loginDashPanel)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
+  <!-- Window Header Dots -->
+  <circle cx="28" cy="33" r="2.5" fill="#f87171"/>
+  <circle cx="36" cy="33" r="2.5" fill="#fbbf24"/>
+  <circle cx="44" cy="33" r="2.5" fill="#34d399"/>
+  <rect x="56" y="30.5" width="44" height="5" rx="2.5" fill="#93c5fd" fill-opacity="0.28"/>
+
+  <!-- Grid Lines -->
+  <line x1="26" y1="54" x2="134" y2="54" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="76" x2="134" y2="76" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="98" x2="134" y2="98" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Animated KPI Donut Widget (Top Right inside panel) -->
+  <g transform="translate(114, 54)">
+    <circle cx="0" cy="0" r="13" stroke="#1e40af" stroke-width="4" fill="#0b1120" fill-opacity="0.5"/>
+    <circle class="dash-donut-spin" cx="0" cy="0" r="13" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-dasharray="52 30" fill="none"/>
+    <circle cx="0" cy="0" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Animated Area Trend Curve -->
+  <path d="M28 96 L48 84 L68 89 L88 68 L108 73 L128 52 L128 112 L28 112 Z" fill="url(#loginAreaFill)"/>
+  <path class="dash-trend-line" d="M28 96 L48 84 L68 89 L88 68 L108 73 L128 52" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Animated Equalizer / Analytics Bars -->
+  <rect class="dash-bar-1" x="30" y="86" width="11" height="26" rx="3.5" fill="url(#loginBarBlue)"/>
+  <rect class="dash-bar-2" x="48" y="76" width="11" height="36" rx="3.5" fill="url(#loginBarGreen)"/>
+  <rect class="dash-bar-3" x="66" y="82" width="11" height="30" rx="3.5" fill="url(#loginBarBlue)"/>
+  <rect class="dash-bar-4" x="84" y="64" width="11" height="48" rx="3.5" fill="url(#loginBarAmber)"/>
+  <rect class="dash-bar-5" x="102" y="72" width="11" height="40" rx="3.5" fill="url(#loginBarGreen)"/>
+  <rect class="dash-bar-6" x="120" y="56" width="11" height="56" rx="3.5" fill="url(#loginBarBlue)"/>
+
+  <!-- Floating Live Analytics Badge -->
+  <circle class="svg-signal-wave" cx="134" cy="24" r="9" stroke="#34d399" stroke-width="1.5" fill="none"/>
+  <g class="svg-check-badge">
+    <circle cx="134" cy="24" r="12" fill="#10b981" stroke="#0b1120" stroke-width="2"/>
+    <path d="M128.5 26.5L132.2 22.8L135 25.2L139.5 20.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="136.5 20.5 139.5 20.5 139.5 23.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+        </div>
+
+        <div class="login-hero-titles">
+          <div class="brand-eyebrow">IKA GROUP</div>
+          <h1>DASHBOARD PORTAL</h1>
+          <p>Silakan masuk menggunakan akun operasional Anda</p>
+        </div>
+      </div>
+
+      <div class="login-form-wrap">
+        <div class="login-card">
+          <div class="login-card-header">
+            <span>Otentikasi Akses</span>
+            <span class="secure-tag">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Akses Terlindungi
+            </span>
+          </div>
+
+          <form onsubmit="event.preventDefault(); handleLogin();">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <div class="input-with-icon">
+                <span class="input-icon-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password / PIN</label>
+              <div class="input-with-icon">
+                <span class="input-icon-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password" />
+                <button type="button" class="btn-eye-toggle" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password" aria-label="Toggle Password">
+                  <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-login-submit" class="btn-login-submit">
+              <span>LOGIN</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <div class="login-hint">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Akses terotorisasi &bull; Hubungi Admin <strong>ANDRI</strong> untuk pembuatan akun baru.</span>
+          </div>
+        </div>
+
+        <div class="login-footer-copy">
+          IKA GROUP &bull; Enterprise Analytics Portal
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-grid-bg"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+
+      <div class="top-bar">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="active-user-badge">USER</span>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-toggle-admin" class="btn-header-pill" style="display:none;" onclick="toggleAdminPanel()">
+            ⚙️ Kelola
+          </button>
+          <button class="btn-header-pill btn-logout" onclick="handleLogout()" title="Keluar Akun">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-text">
+          <div class="brand-eyebrow">IKA GROUP</div>
+          <h1>DASHBOARD</h1>
+          <p>Pilih entitas perusahaan untuk membuka dashboard keuangan, persediaan &amp; operasional.</p>
+        </div>
+
+        <div class="warehouse-scene-wrap" aria-hidden="true">
+          <svg width="150" height="134" viewBox="0 0 160 144" fill="none">
+  <defs>
+    <linearGradient id="heroDashPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="heroBarBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="heroBarGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="heroBarAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="heroAreaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="22" width="128" height="102" rx="16" fill="url(#heroDashPanel)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
+  <circle cx="28" cy="33" r="2.5" fill="#f87171"/>
+  <circle cx="36" cy="33" r="2.5" fill="#fbbf24"/>
+  <circle cx="44" cy="33" r="2.5" fill="#34d399"/>
+  <rect x="56" y="30.5" width="44" height="5" rx="2.5" fill="#93c5fd" fill-opacity="0.28"/>
+
+  <line x1="26" y1="54" x2="134" y2="54" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="76" x2="134" y2="76" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="26" y1="98" x2="134" y2="98" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <g transform="translate(114, 54)">
+    <circle cx="0" cy="0" r="13" stroke="#1e40af" stroke-width="4" fill="#0b1120" fill-opacity="0.5"/>
+    <circle class="dash-donut-spin" cx="0" cy="0" r="13" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-dasharray="52 30" fill="none"/>
+    <circle cx="0" cy="0" r="4" fill="#38bdf8"/>
+  </g>
+
+  <path d="M28 96 L48 84 L68 89 L88 68 L108 73 L128 52 L128 112 L28 112 Z" fill="url(#heroAreaFill)"/>
+  <path class="dash-trend-line" d="M28 96 L48 84 L68 89 L88 68 L108 73 L128 52" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <rect class="dash-bar-1" x="30" y="86" width="11" height="26" rx="3.5" fill="url(#heroBarBlue)"/>
+  <rect class="dash-bar-2" x="48" y="76" width="11" height="36" rx="3.5" fill="url(#heroBarGreen)"/>
+  <rect class="dash-bar-3" x="66" y="82" width="11" height="30" rx="3.5" fill="url(#heroBarBlue)"/>
+  <rect class="dash-bar-4" x="84" y="64" width="11" height="48" rx="3.5" fill="url(#heroBarAmber)"/>
+  <rect class="dash-bar-5" x="102" y="72" width="11" height="40" rx="3.5" fill="url(#heroBarGreen)"/>
+  <rect class="dash-bar-6" x="120" y="56" width="11" height="56" rx="3.5" fill="url(#heroBarBlue)"/>
+
+  <circle class="svg-signal-wave" cx="134" cy="24" r="9" stroke="#34d399" stroke-width="1.5" fill="none"/>
+  <g class="svg-check-badge">
+    <circle cx="134" cy="24" r="12" fill="#10b981" stroke="#0b1120" stroke-width="2"/>
+    <path d="M128.5 26.5L132.2 22.8L135 25.2L139.5 20.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="136.5 20.5 139.5 20.5 139.5 23.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-body">
+
+      <section id="install-app-card" class="install-app-card">
+        <div class="install-app-text">
+          <strong>Instal IKA Dashboard ke Layar HP</strong>
+          <span id="install-helper-desc">Akses cepat layaknya aplikasi native</span>
+        </div>
+        <button type="button" id="btn-install-pwa" class="btn-install-pwa" onclick="triggerInstallApp()">
+          📲 Instal App
+        </button>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-head">
+          <span>⚙️ Panel Administrator (ANDRI)</span>
+        </div>
+
+        <div class="gh-status-bar">
+          <span id="gh-sync-badge" class="gh-badge warn">⚠️ Auto-Push Belum Diset</span>
+          <button type="button" class="btn btn-white" style="padding:5px 10px; font-size:0.71rem;" onclick="openGhModal()">
+            🔑 Setup GitHub Auto-Push
+          </button>
+        </div>
+
+        <div class="user-mgmt-box">
+          <div class="user-mgmt-title">
+            <span>👤 Tambah User &amp; Hak Akses Dashboard PT</span>
+          </div>
+
+          <div class="user-form-grid">
+            <input type="text" id="new-user-name" class="mini-input" placeholder="Username baru (cth: ERNA)" />
+            <input type="text" id="new-user-pass" class="mini-input" placeholder="Password / PIN" />
+          </div>
+
+          <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted);">Pilih Akses Perusahaan:</div>
+          <div class="pt-checkbox-group" id="new-user-pt-checks">
+            <label class="pt-chk-label"><input type="checkbox" value="IKA" checked /> IKA</label>
+            <label class="pt-chk-label"><input type="checkbox" value="ICM" /> ICM</label>
+            <label class="pt-chk-label"><input type="checkbox" value="MBG" /> MBG</label>
+            <label class="pt-chk-label"><input type="checkbox" value="NII" /> NII</label>
+            <label class="pt-chk-label"><input type="checkbox" value="MFG" /> MFG</label>
+            <label class="pt-chk-label"><input type="checkbox" value="IKAR" /> IKAR</label>
+            <label class="pt-chk-label"><input type="checkbox" value="KPI" /> KPI</label>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Simpan User &amp; Auto-Publish</button>
+
+          <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted); margin-top:2px;">Daftar Akun Terdaftar:</div>
+          <div class="user-list-mini" id="admin-user-list"></div>
+        </div>
+
+        <div class="admin-desc">
+          Jika <strong>GitHub Auto-Push</strong> sudah diset, setiap penambahan user atau perubahan link Dashboard PT otomatis tersimpan ke file <code>config.json</code> online di GitHub.
+        </div>
+
+        <div class="admin-btn-row">
+          <button type="button" class="btn btn-emerald" onclick="pushConfigToGitHub(true)">☁️ Push ke GitHub Sekarang</button>
+          <button type="button" class="btn btn-white" onclick="downloadConfigJson()">⬇️ Backup config.json</button>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>Dashboard Perusahaan</h2>
+        <button type="button" class="refresh-config-btn" onclick="syncRemoteConfig(true)">↻ Refresh</button>
+      </div>
+
+      <div class="company-list" id="company-grid"></div>
+    </main>
+
+    <footer class="app-footer">
+      IKA GROUP &bull; Dashboard Portal
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="gh-modal" onclick="if(event.target===this) closeGhModal()">
+    <div class="bottom-sheet">
+      <div class="sheet-bar"></div>
+      <h3>Setup Auto-Update GitHub</h3>
+      <p>Isi data repositori GitHub Portal Dashboard Anda sekali saja agar setiap perubahan user &amp; link otomatis ter-commit ke <code>config.json</code>.</p>
+
+      <div class="sheet-field">
+        <label>Username GitHub (Owner)</label>
+        <input type="text" id="gh-owner" class="sheet-input" placeholder="contoh: andri-ikagroup" />
+      </div>
+
+      <div class="sheet-field">
+        <label>Nama Repositori Portal Dashboard</label>
+        <input type="text" id="gh-repo" class="sheet-input" placeholder="contoh: portal-dashboard" />
+      </div>
+
+      <div class="sheet-field">
+        <label>Branch (Default: main)</label>
+        <input type="text" id="gh-branch" class="sheet-input" placeholder="main" />
+      </div>
+
+      <div class="sheet-field">
+        <label>GitHub Personal Access Token (Fine-grained PAT)</label>
+        <input type="password" id="gh-token" class="sheet-input" placeholder="github_pat_xxxxxxxxxxxx" />
+      </div>
+
+      <div class="sheet-btns">
+        <button type="button" class="btn btn-white" onclick="closeGhModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveGhSettings()">Simpan Konfigurasi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-runner">
+    <div class="runner-header">
+      <button type="button" class="runner-back" onclick="closeApp()">← Portal</button>
+      <div class="runner-title" id="runner-company-name">PT ...</div>
+      <div class="runner-actions">
+        <button type="button" class="runner-btn-sm" onclick="reloadActiveApp()" title="Muat Ulang">↻</button>
+        <a id="runner-external-link" class="runner-btn-sm" href="#" target="_blank" rel="noopener" title="Buka di Tab Baru">↗</a>
+      </div>
+    </div>
+    <iframe id="app-frame" allow="camera; geolocation; clipboard-read; clipboard-write"></iframe>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const APP_VERSION = "2026.12.001";
+    const CONFIG_FILE_URL = "./config.json";
+    const CACHE_KEY = "IKA_GROUP_DASH_CONFIG_CACHE_V1";
+    const OVERRIDE_KEY = "IKA_GROUP_DASH_ADMIN_OVERRIDE_V1";
+    const SESSION_KEY = "IKA_GROUP_DASH_ACTIVE_SESSION_V1";
+    const GH_SETTINGS_KEY = "IKA_GROUP_DASH_GH_AUTO_SYNC_V1";
+
+    const ALL_PT_IDS = ["IKA", "ICM", "MBG", "NII", "MFG", "IKAR", "KPI"];
+
+    const DEFAULT_USERS = [
+      {
+        username: "ANDRI",
+        password: "ANDRI01",
+        role: "admin",
+        access: [...ALL_PT_IDS]
+      }
+    ];
+
+    const COMPANIES_META = [
+      {
+        id: "IKA",
+        short: "IKA",
+        name: "PT INDO KARYA ANUGERAH",
+        subtitle: "Dashboard Keuangan & Persediaan IKA",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`
+      },
+      {
+        id: "ICM",
+        short: "ICM",
+        name: "PT INDOCHEM CIPTA MANDIRI",
+        subtitle: "Dashboard Keuangan & Persediaan ICM",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`
+      },
+      {
+        id: "MBG",
+        short: "MBG",
+        name: "PT MITRA BANGUN GRAHA",
+        subtitle: "Dashboard Keuangan & Konsolidasi MBG",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>`
+      },
+      {
+        id: "NII",
+        short: "NII",
+        name: "PT NATURAL INSULATION INDONESIA",
+        subtitle: "Dashboard Produksi, HPP & GL NII",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`
+      },
+      {
+        id: "MFG",
+        short: "MFG",
+        name: "PT MULTI FORINDO GRACIA",
+        subtitle: "Dashboard Keuangan & Persediaan MFG",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>`
+      },
+      {
+        id: "IKAR",
+        short: "IKAR",
+        name: "PT INDO KARUNIA ANUGERAH",
+        subtitle: "Dashboard Keuangan & Persediaan IKAR",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>`
+      },
+      {
+        id: "KPI",
+        short: "KPI",
+        name: "PT KARYA PLASTICS INDONESIA",
+        subtitle: "Dashboard Keuangan & Persediaan KPI",
+        iconSvg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`
+      }
+    ];
+
+    let currentUser = null;
+    let adminPanelOpen = false;
+    let activeUrl = "";
+    let serverConfig = { appVersion: APP_VERSION, urls: {}, users: [...DEFAULT_USERS] };
+    let deferredInstallPrompt = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallCardVisibility() {
+      const card = document.getElementById("install-app-card");
+      const desc = document.getElementById("install-helper-desc");
+      if (!card) return;
+
+      if (isStandaloneMode()) {
+        card.classList.remove("show");
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (deferredInstallPrompt) {
+        desc.textContent = "Ketuk Instal App untuk menambahkan ke layar HP";
+        card.classList.add("show");
+      } else if (isIos) {
+        desc.textContent = "Di Safari: ketuk Share (□↑) lalu 'Add to Home Screen'";
+        card.classList.add("show");
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallCardVisibility();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallCardVisibility();
+      showToast("✅ IKA Dashboard berhasil diinstal ke HP");
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          deferredInstallPrompt = null;
+          updateInstallCardVisibility();
+        }
+      } else {
+        alert("Untuk menginstal ke layar HP:\n• Android (Chrome): buka menu titik tiga (⋮) > 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\n• iPhone (Safari): ketuk ikon Share > 'Add to Home Screen'.");
+      }
+    }
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    function isNewerVersion(remoteVer, localVer) {
+      if (!remoteVer || !localVer) return false;
+      const rParts = String(remoteVer).split(".").map(Number);
+      const lParts = String(localVer).split(".").map(Number);
+      for (let i = 0; i < Math.max(rParts.length, lParts.length); i++) {
+        const r = rParts[i] || 0;
+        const l = lParts[i] || 0;
+        if (r > l) return true;
+        if (r < l) return false;
+      }
+      return false;
+    }
+
+    function showUpdateNotification(latestVer) {
+      const banner = document.getElementById("update-banner");
+      const sub = document.getElementById("update-banner-sub");
+      if (sub) sub.textContent = "Version " + latestVer + " tersedia";
+      if (banner) banner.classList.add("show");
+    }
+
+    async function checkAppVersionUpdate(manual = false) {
+      let foundNew = false;
+      let newestVer = APP_VERSION;
+
+      try {
+        const cfgRes = await fetch(CONFIG_FILE_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (cfgRes.ok) {
+          const cfgData = await cfgRes.json();
+          if (cfgData.appVersion && isNewerVersion(cfgData.appVersion, newestVer)) {
+            foundNew = true;
+            newestVer = cfgData.appVersion;
+          }
+        }
+
+        if (window.location.protocol.startsWith("http")) {
+          const htmlRes = await fetch("./index.html?t=" + Date.now(), { cache: "no-store" });
+          if (htmlRes.ok) {
+            const rawHtml = await htmlRes.text();
+            const match = rawHtml.match(/const\s+APP_VERSION\s*=\s*["']([^"']+)["']/);
+            if (match && match[1] && isNewerVersion(match[1], newestVer)) {
+              foundNew = true;
+              newestVer = match[1];
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (foundNew) {
+        showUpdateNotification(newestVer);
+        if (manual) showToast("✨ Versi baru " + newestVer + " tersedia!");
+      } else if (manual) {
+        showToast("✓ Anda sudah menggunakan versi terbaru (" + APP_VERSION + ")");
+      }
+    }
+
+    function applyLatestUpdate() {
+      try {
+        if ("caches" in window) {
+          caches.keys().then(names => names.forEach(name => caches.delete(name)));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", Date.now());
+      window.location.replace(url.toString());
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("login-password");
+      const icon = document.getElementById("eye-icon");
+      if (!input || !icon) return;
+      if (input.type === "password") {
+        input.type = "text";
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      } else {
+        input.type = "password";
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+    }
+
+    function getOverrides() {
+      try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {}; } catch (e) { return {}; }
+    }
+
+    function saveOverrides(obj) {
+      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(obj));
+    }
+
+    function getEffectiveUrls() {
+      const ov = getOverrides();
+      const base = serverConfig.urls || {};
+      return { ...base, ...(ov.urls || {}) };
+    }
+
+    function getEffectiveUsers() {
+      const ov = getOverrides();
+      const list = (ov.users && Array.isArray(ov.users)) ? ov.users : (serverConfig.users || DEFAULT_USERS);
+      const hasAndri = list.some(u => u.username && u.username.toUpperCase() === "ANDRI");
+      if (!hasAndri) return [...DEFAULT_USERS, ...list];
+      return list;
+    }
+
+    function getGhSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY));
+        if (saved && saved.owner && saved.repo && saved.token) return saved;
+      } catch (e) {}
+
+      let autoOwner = "";
+      let autoRepo = "";
+      if (window.location.hostname.endsWith(".github.io")) {
+        autoOwner = window.location.hostname.split(".")[0];
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts.length > 0) autoRepo = parts[0];
+      }
+      return { owner: autoOwner, repo: autoRepo, branch: "main", token: "" };
+    }
+
+    function updateGhBadgeUI() {
+      const badge = document.getElementById("gh-sync-badge");
+      if (!badge) return;
+      const cfg = getGhSettings();
+      if (cfg.owner && cfg.repo && cfg.token) {
+        badge.className = "gh-badge ok";
+        badge.textContent = "● Auto-Push Aktif (" + cfg.owner + "/" + cfg.repo + ")";
+      } else {
+        badge.className = "gh-badge warn";
+        badge.textContent = "⚠️ Auto-Push Belum Diset";
+      }
+    }
+
+    function openGhModal() {
+      const cfg = getGhSettings();
+      document.getElementById("gh-owner").value = cfg.owner || "";
+      document.getElementById("gh-repo").value = cfg.repo || "";
+      document.getElementById("gh-branch").value = cfg.branch || "main";
+      document.getElementById("gh-token").value = cfg.token || "";
+      document.getElementById("gh-modal").classList.add("show");
+    }
+
+    function closeGhModal() {
+      document.getElementById("gh-modal").classList.remove("show");
+    }
+
+    function saveGhSettings() {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const branch = document.getElementById("gh-branch").value.trim() || "main";
+      const token = document.getElementById("gh-token").value.trim();
+
+      if (!owner || !repo || !token) {
+        showToast("Owner, Nama Repo, dan Token wajib diisi!");
+        return;
+      }
+
+      localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({ owner, repo, branch, token }));
+      closeGhModal();
+      updateGhBadgeUI();
+      showToast("✓ Konfigurasi GitHub Auto-Push tersimpan");
+    }
+
+    async function pushConfigToGitHub(isManual = false) {
+      const cfg = getGhSettings();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (isManual) {
+          openGhModal();
+          showToast("Isi konfigurasi GitHub terlebih dahulu");
+        }
+        return false;
+      }
+
+      const urlsObj = getEffectiveUrls();
+      const usersList = getEffectiveUsers();
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      const payloadObj = {
+        group: "IKA GROUP",
+        appVersion: APP_VERSION,
+        updatedAt: nowStr,
+        urls: urlsObj,
+        users: usersList
+      };
+
+      const jsonString = JSON.stringify(payloadObj, null, 2);
+      const contentBase64 = btoa(unescape(encodeURIComponent(jsonString)));
+      const apiUrl = "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/contents/config.json";
+
+      try {
+        showToast("⏳ Menyimpan otomatis ke GitHub...");
+
+        let currentSha = null;
+        const getRes = await fetch(apiUrl + "?ref=" + cfg.branch, {
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          currentSha = fileData.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error("HTTP " + getRes.status + " saat membaca config.json");
+        }
+
+        const bodyData = {
+          message: "Auto-update config.json via Dashboard Portal Admin (" + nowStr + ")",
+          content: contentBase64,
+          branch: cfg.branch
+        };
+        if (currentSha) bodyData.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyData)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json();
+          throw new Error(errData.message || ("HTTP " + putRes.status));
+        }
+
+        serverConfig = { appVersion: APP_VERSION, urls: urlsObj, users: usersList };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
+        localStorage.removeItem(OVERRIDE_KEY);
+
+        showToast("✅ Berhasil terupdate online ke GitHub!");
+        return true;
+      } catch (err) {
+        alert("Gagal auto-push ke GitHub: " + err.message + " — Perubahan tetap tersimpan lokal di browser ini.");
+        return false;
+      }
+    }
+
+    async function syncRemoteConfig(manual = false) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached) {
+          serverConfig = {
+            appVersion: cached.appVersion || APP_VERSION,
+            urls: cached.urls || {},
+            users: cached.users || [...DEFAULT_USERS]
+          };
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch(CONFIG_FILE_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        serverConfig = {
+          appVersion: data.appVersion || APP_VERSION,
+          urls: data.urls || {},
+          users: Array.isArray(data.users) && data.users.length > 0 ? data.users : [...DEFAULT_USERS]
+        };
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
+
+        if (data.appVersion && isNewerVersion(data.appVersion, APP_VERSION)) {
+          showUpdateNotification(data.appVersion);
+        }
+
+        if (manual) showToast("✓ Data terbaru diperbarui");
+      } catch (e) {
+        if (manual) showToast("Menggunakan data tersimpan lokal");
+      }
+
+      if (currentUser) {
+        const freshUser = getEffectiveUsers().find(u => u.username.toUpperCase() === currentUser.username.toUpperCase());
+        if (freshUser) currentUser = freshUser;
+        renderPortal();
+        renderUserList();
+      }
+    }
+
+    function handleLogin() {
+      const unameEl = document.getElementById("login-username");
+      const passEl = document.getElementById("login-password");
+      if (!unameEl || !passEl) return;
+
+      const uname = unameEl.value.trim().toUpperCase();
+      const pass = passEl.value.trim();
+
+      if (!uname || !pass) {
+        showToast("Isi username dan password!");
+        return;
+      }
+
+      const users = getEffectiveUsers();
+      const matched = users.find(u =>
+        String(u.username || "").trim().toUpperCase() === uname &&
+        String(u.password || "").trim() === pass
+      );
+
+      if (!matched) {
+        showToast("Username atau password salah!");
+        return;
+      }
+
+      currentUser = matched;
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched)); } catch (e) {}
+      applyLoggedInUI();
+      showToast("Selamat datang, " + matched.username);
+    }
+
+    function applyLoggedInUI() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("active-user-badge").textContent = currentUser.username.toUpperCase();
+
+      const adminBtn = document.getElementById("btn-toggle-admin");
+      if (currentUser.role === "admin") {
+        adminBtn.style.display = "inline-flex";
+        updateGhBadgeUI();
+      } else {
+        adminBtn.style.display = "none";
+        adminPanelOpen = false;
+        document.body.classList.remove("admin-mode");
+      }
+
+      updateInstallCardVisibility();
+      renderPortal();
+      renderUserList();
+    }
+
+    function handleLogout() {
+      if (!confirm("Keluar dari akun " + currentUser.username + "?")) return;
+      currentUser = null;
+      adminPanelOpen = false;
+      document.body.classList.remove("admin-mode");
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("login-username").value = "";
+      document.getElementById("login-password").value = "";
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+
+    function toggleAdminPanel() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      adminPanelOpen = !adminPanelOpen;
+      document.body.classList.toggle("admin-mode", adminPanelOpen);
+      const btn = document.getElementById("btn-toggle-admin");
+      btn.classList.toggle("admin-active", adminPanelOpen);
+      btn.textContent = adminPanelOpen ? "✕ Tutup Admin" : "⚙️ Kelola";
+    }
+
+    async function addNewUser() {
+      const uname = document.getElementById("new-user-name").value.trim().toUpperCase();
+      const pass = document.getElementById("new-user-pass").value.trim();
+
+      if (!uname || !pass) {
+        showToast("Nama user dan password wajib diisi!");
+        return;
+      }
+
+      const checkedBoxes = document.querySelectorAll("#new-user-pt-checks input[type='checkbox']:checked");
+      const accessList = Array.from(checkedBoxes).map(cb => cb.value);
+
+      if (accessList.length === 0) {
+        showToast("Pilih minimal 1 perusahaan!");
+        return;
+      }
+
+      const users = [...getEffectiveUsers()];
+      const existingIdx = users.findIndex(u => u.username.toUpperCase() === uname);
+
+      const userObj = {
+        username: uname,
+        password: pass,
+        role: uname === "ANDRI" ? "admin" : "staff",
+        access: uname === "ANDRI" ? [...ALL_PT_IDS] : accessList
+      };
+
+      if (existingIdx >= 0) {
+        users[existingIdx] = userObj;
+      } else {
+        users.push(userObj);
+      }
+
+      const ov = getOverrides();
+      ov.users = users;
+      saveOverrides(ov);
+
+      document.getElementById("new-user-name").value = "";
+      document.getElementById("new-user-pass").value = "";
+      renderUserList();
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast("✓ User " + uname + " disimpan lokal (Set Auto-Push untuk online)");
+      }
+    }
+
+    async function deleteUser(username) {
+      if (username.toUpperCase() === "ANDRI") {
+        showToast("Admin utama ANDRI tidak dapat dihapus!");
+        return;
+      }
+      if (!confirm("Hapus akses user " + username + "?")) return;
+      const users = getEffectiveUsers().filter(u => u.username.toUpperCase() !== username.toUpperCase());
+      const ov = getOverrides();
+      ov.users = users;
+      saveOverrides(ov);
+      renderUserList();
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast("User " + username + " dihapus lokal");
+      }
+    }
+
+    function renderUserList() {
+      const container = document.getElementById("admin-user-list");
+      if (!container) return;
+      const users = getEffectiveUsers();
+
+      container.innerHTML = users.map(u => {
+        const isMainAdmin = u.username.toUpperCase() === "ANDRI";
+        return `
+          <div class="user-row-item">
+            <div>
+              <strong>${escapeHtml(u.username)}</strong> ${isMainAdmin ? '<span style="color:#d97706; font-size:0.66rem;">(ADMIN)</span>' : ''}
+              <div class="user-row-meta">Akses: ${u.access.join(", ")} &bull; Pass: ${escapeHtml(u.password)}</div>
+            </div>
+            ${!isMainAdmin ? `<button type="button" class="btn btn-danger-xs" onclick="deleteUser('${escapeHtml(u.username)}')">Hapus</button>` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPortal() {
+      if (!currentUser) return;
+      const grid = document.getElementById("company-grid");
+      const urls = getEffectiveUrls();
+
+      const allowedCompanies = COMPANIES_META.filter(pt =>
+        currentUser.role === "admin" || (currentUser.access && currentUser.access.includes(pt.id))
+      );
+
+      if (allowedCompanies.length === 0) {
+        grid.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Akun Anda belum memiliki akses ke perusahaan mana pun. Hubungi Admin ANDRI.</div>';
+        return;
+      }
+
+      grid.innerHTML = allowedCompanies.map(pt => {
+        const url = (urls[pt.id] || "").trim();
+        const isReady = Boolean(url);
+
+        return `
+          <div class="pt-card ${isReady ? '' : 'disabled'}">
+            <div class="pt-tap-zone" onclick="handleCardTap('${pt.id}')">
+              <div class="pt-art art-${pt.id}">
+                ${pt.iconSvg}
+                <span class="pt-art-code">${pt.short}</span>
+              </div>
+
+              <div class="pt-details">
+                <div class="pt-name">${pt.name}</div>
+                <div class="pt-meta">${pt.subtitle}</div>
+                ${isReady
+                  ? '<span class="status-tag tag-ready">● Ketuk untuk Buka Dashboard</span>'
+                  : '<span class="status-tag tag-process">⏳ Dashboard dalam pengembangan</span>'
+                }
+              </div>
+
+              <div class="pt-action-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pt-admin-bar">
+              <div class="url-input-group">
+                <input type="url" id="url-input-${pt.id}" class="url-input"
+                  placeholder="https://username.github.io/dashboard-${pt.id.toLowerCase()}/"
+                  value="${escapeHtml(url)}" />
+                <button type="button" class="btn btn-primary" onclick="updateCompanyUrl('${pt.id}')">Set</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateCompanyUrl(companyId) {
+      const input = document.getElementById("url-input-" + companyId);
+      const val = input.value.trim();
+
+      if (val && !val.startsWith("http://") && !val.startsWith("https://")) {
+        showToast("URL harus diawali https://");
+        return;
+      }
+      if (val.includes("github.com/") && val.includes("/blob/")) {
+        alert("Gunakan link GitHub Pages (https://nama.github.io/repo/), bukan link kode /blob/...");
+        return;
+      }
+
+      const ov = getOverrides();
+      ov.urls = { ...(ov.urls || {}), [companyId]: val };
+      saveOverrides(ov);
+      renderPortal();
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast("✓ Link Dashboard " + companyId + " disimpan lokal");
+      }
+    }
+
+    function downloadConfigJson() {
+      const urlsObj = getEffectiveUrls();
+      const usersList = getEffectiveUsers();
+
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric"
+      });
+
+      const configPayload = {
+        group: "IKA GROUP",
+        appVersion: APP_VERSION,
+        updatedAt: nowStr,
+        urls: urlsObj,
+        users: usersList
+      };
+
+      const blob = new Blob([JSON.stringify(configPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("✓ File backup config.json diunduh");
+    }
+
+    function handleCardTap(companyId) {
+      const pt = COMPANIES_META.find(c => c.id === companyId);
+      const urls = getEffectiveUrls();
+      const url = (urls[companyId] || "").trim();
+
+      if (!url) {
+        showToast("Dashboard dalam pengembangan");
+        return;
+      }
+
+      activeUrl = url;
+      document.getElementById("runner-company-name").textContent = pt.name;
+      document.getElementById("runner-external-link").href = url;
+      document.getElementById("app-frame").src = url;
+      document.getElementById("app-runner").classList.add("open");
+    }
+
+    function reloadActiveApp() {
+      if (!activeUrl) return;
+      document.getElementById("app-frame").src = activeUrl;
+      showToast("Memuat ulang...");
+    }
+
+    function closeApp() {
+      if (!confirm("Kembali ke menu Dashboard PT?")) return;
+      document.getElementById("app-frame").src = "about:blank";
+      activeUrl = "";
+      document.getElementById("app-runner").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      updateInstallCardVisibility();
+
+      const loginBtn = document.getElementById("btn-login-submit");
+      if (loginBtn) {
+        loginBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (typeof handleLogin === "function") handleLogin();
+        });
+      }
+
+      try {
+        const savedSession = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (savedSession && savedSession.username) {
+          const validUser = getEffectiveUsers().find(u => u.username.toUpperCase() === savedSession.username.toUpperCase());
+          if (validUser) {
+            currentUser = validUser;
+            applyLoggedInUI();
+          }
+        }
+      } catch (e) {}
+
+      await syncRemoteConfig(false);
+      await checkAppVersionUpdate(false);
+      setInterval(() => checkAppVersionUpdate(false), 120000);
+    });
+  </script>
+</body>
+</html>
