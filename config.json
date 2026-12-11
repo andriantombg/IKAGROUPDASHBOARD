@@ -1,7 +1,7 @@
 {
   "group": "IKA GROUP",
   "appVersion": "2026.12.001",
-  "updatedAt": "10 Des 2026",
+  "updatedAt": "11 Des 2026, 13.18",
   "urls": {
     "IKA": "",
     "ICM": "",
@@ -24,6 +24,14 @@
         "MFG",
         "IKAR",
         "KPI"
+      ]
+    },
+    {
+      "username": "ESTI",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "IKA"
       ]
     }
   ]
