@@ -1,9 +1,9 @@
 {
   "group": "IKA GROUP",
   "appVersion": "2026.12.001",
-  "updatedAt": "11 Des 2026, 13.23",
+  "updatedAt": "11 Des 2026, 13.25",
   "urls": {
-    "IKA": "",
+    "IKA": "https://andriantombg.github.io/IKADASHBOARD/",
     "ICM": "",
     "MBG": "",
     "NII": "",
