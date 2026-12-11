@@ -1,7 +1,7 @@
 {
   "group": "IKA GROUP",
   "appVersion": "2026.12.001",
-  "updatedAt": "11 Des 2026, 13.18",
+  "updatedAt": "11 Des 2026, 13.23",
   "urls": {
     "IKA": "",
     "ICM": "",
@@ -28,6 +28,22 @@
     },
     {
       "username": "ESTI",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "IKA"
+      ]
+    },
+    {
+      "username": "ERNA",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "ICM"
+      ]
+    },
+    {
+      "username": "DELLA",
       "password": "123",
       "role": "staff",
       "access": [
