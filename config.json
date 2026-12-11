@@ -1,15 +1,15 @@
 {
   "group": "IKA GROUP",
   "appVersion": "2026.12.001",
-  "updatedAt": "11 Des 2026, 13.25",
+  "updatedAt": "11 Des 2026, 13.26",
   "urls": {
     "IKA": "https://andriantombg.github.io/IKADASHBOARD/",
-    "ICM": "",
+    "ICM": "https://andriantombg.github.io/ICMDASHBOARD/",
     "MBG": "",
-    "NII": "",
+    "NII": "https://andriantombg.github.io/NIIDASHBOARD/",
     "MFG": "",
     "IKAR": "",
-    "KPI": ""
+    "KPI": "https://andriantombg.github.io/KPIDASHBOARD/"
   },
   "users": [
     {
